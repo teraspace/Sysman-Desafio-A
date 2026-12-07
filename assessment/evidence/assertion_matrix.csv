@@ -1,0 +1,43 @@
+variant,assertion_id,outcome,rule_ids,evidence_file,ba_approval
+baseline,B-01-INVALID,PASS,BR-005 / LEGACY-001,char_baseline_legacy_001_test.log,not applicable to observing code; no approval simulated
+baseline,B-02-PROFILER-START,PASS,Infrastructure,char_baseline_legacy_001_test.log,not applicable to observing code; no approval simulated
+baseline,B-03-ORA-04098,PASS,BR-005 / LEGACY-001,char_baseline_legacy_001_test.log,not applicable to observing code; no approval simulated
+baseline,B-04-ROLLBACK-STOCK,PASS,BR-001; BR-005 / LEGACY-001,char_baseline_legacy_001_test.log,not applicable to observing code; no approval simulated
+baseline,B-05-ROLLBACK-ORDER,PASS,BR-001; BR-005 / LEGACY-001,char_baseline_legacy_001_test.log,not applicable to observing code; no approval simulated
+baseline,B-06-PROFILER-STOP,PASS,Infrastructure,char_baseline_legacy_001_test.log,not applicable to observing code; no approval simulated
+candidate,C-00-PROFILER-START,PASS,Infrastructure,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-01-FORECAST-WEIGHTED,PASS,BR-003,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-02-FORECAST-FALLBACK,PASS,BR-003,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-03-THRESHOLD-EQUAL,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-04-ABOVE-MINIMUM,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-05-OPEN-ALERT-DEDUP,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-06-RESOLVED-HISTORY,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-07-MULTI-ROW,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-08-ROLLBACK-IN-TRANSACTION,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-09-ROLLBACK-RESTORES,PASS,BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-10-INSUFFICIENT-STOCK,PASS,BR-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-11-PLACE-ORDER-SUCCESS,PASS,BR-001; BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-12-RECEIVE-MATCHED,PASS,BR-002,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-13-RECEIVE-NOT-MATCHED,PASS,BR-002,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-14-CANCEL-RESTOCK,PASS,BR-006; BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-15-RECEIPT-RESOLVES,PASS,BR-002; BR-007,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-16-SCAN-DUPLICATES,PASS,BR-004; BR-005 / LEGACY-001,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-17-TIME-ANCHOR,PASS,Infrastructure,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,C-18-PROFILER-STOP,PASS,Infrastructure,char_candidate_suite.log,not simulated; functional decisions remain pending
+candidate,COMPILE-TRG_STOCK_ALERT_CHECK,PASS,LEGACY-001 compile check,char_candidate_compile_test.log,not applicable to compilation
+baseline,SEED-SUPPLIERS,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-WAREHOUSES,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-PRODUCTS,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-PRODUCT_STOCK,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-ORDERS,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-ORDER_ITEMS,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-LOW_STOCK_ALERTS,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+baseline,SEED-STOCK_TXN_LOG,PASS,Fixture completeness,char_baseline_restore_final.log,not a functional approval
+candidate,SEED-SUPPLIERS,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-WAREHOUSES,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-PRODUCTS,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-PRODUCT_STOCK,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-ORDERS,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-ORDER_ITEMS,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-LOW_STOCK_ALERTS,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval
+candidate,SEED-STOCK_TXN_LOG,PASS,Fixture completeness,char_candidate_restore_final.log,not a functional approval

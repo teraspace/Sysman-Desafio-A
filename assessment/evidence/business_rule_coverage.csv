@@ -1,0 +1,10 @@
+rule_id,status,tests,assertions,ba_approval
+BR-001,ASSERTED IN CANDIDATE,"C-10,C-11",C-10-INSUFFICIENT-STOCK; C-11-PLACE-ORDER-SUCCESS,Not required for technical observation; functional policy pending
+BR-002,ASSERTED IN CANDIDATE,"C-12,C-13",C-12-RECEIVE-MATCHED; C-13-RECEIVE-NOT-MATCHED,Not required for technical observation; edge cases pending
+BR-003,ASSERTED IN CANDIDATE,"C-01,C-02",C-01-FORECAST-WEIGHTED; C-02-FORECAST-FALLBACK,Forecast policy still pending human validation
+BR-004,ASSERTED IN CANDIDATE,C-16,C-16-SCAN-DUPLICATES,Duplicate and floor semantics pending BA
+BR-005 / LEGACY-001,ASSERTED AGAINST CANDIDATE; SEMANTICS PROVISIONAL,"B-01,B-03,C-03..C-09",B-01-INVALID; B-03-ORA-04098; C-03..C-09,"No BA approval simulated; threshold, resolved history, concurrency pending"
+BR-006,ASSERTED IN CANDIDATE,C-14,C-14-CANCEL-RESTOCK,Autonomous transaction and rollback policy pending
+BR-007,ASSERTED IN CANDIDATE,C-15,C-15-RECEIPT-RESOLVES,Resolution condition confirmed only as observed code behavior
+BR-008,NOT TESTED,none,none,View acceptance and date/tie semantics pending
+BR-009,FIXTURE INSERTS VALIDATED; NEGATIVE CONSTRAINTS NOT TESTED,seed-v2,8 exact table counts per schema; valid FK/PK/CHECK inserts,No functional approval simulated

@@ -1,44 +1,41 @@
-# Propuesta de piloto (no iniciado)
+# Propuesta de piloto Java (no iniciado)
 
-**Estado:** candidato para revisar después de caracterización. No se creó aplicación Java ni se ejecutaron pruebas Oracle/Java. `missions/PILOT.md` exige aprobación específica del proceso, alcance, dependencias y plan de prueba.
+**Estado:** proceso representativo seleccionado; caracterización Oracle completada en esquemas aislados de la instancia existente. El usuario indicó que aún no se inicie Java ni PostgreSQL. `missions/PILOT.md` requiere aprobación específica del piloto.
 
-## Proceso candidato
+## Proceso representativo seleccionado
 
-**Evaluar stock bajo y registrar alerta**: al actualizar `PRODUCT_STOCK`, comparar la cantidad con `PRODUCTS.REORDER_MIN`; si corresponde y no hay alerta abierta para producto/bodega, calcular sugerido con `PKG_INVENTORY.FORECAST_REORDER_QTY` e insertar en `LOW_STOCK_ALERTS`.
+**Evaluar stock bajo y registrar alerta:** al actualizar `PRODUCT_STOCK`, comparar `QTY_ON_HAND` con `PRODUCTS.REORDER_MIN`; cuando aplica, verificar alerta abierta, calcular cantidad sugerida con `PKG_INVENTORY.FORECAST_REORDER_QTY` y escribir `LOW_STOCK_ALERTS`.
 
-El candidato se desprende de `TRG_STOCK_ALERT_CHECK` y `PKG_INVENTORY` en las exportaciones Oracle. Es más representativo que una función escalar porque cruza regla, tablas, trigger, forecast, deduplicación y escritura. Sigue siendo acotable a esa ruta, sin extraer pedidos, cancelación ni recepción.
-
-**Condición de entrada:** caracterizar y corregir `LEGACY-001` en `CHAR_FIXED`; BA/responsable funcional confirma `RULE-CANDIDATE-001`, semántica de duplicados y límite transaccional. No mover esta lógica hasta esas decisiones.
+La ruta es representativa porque involucra una regla, tres tablas, un trigger compound, deduplicación y un cálculo. El cambio candidate compiló y pasó pruebas deterministas sintéticas. La frecuencia y criticidad en un ERP real son desconocidas; no se afirma representatividad estadística.
 
 ## Alcance Java propuesto
 
-- Caso de uso `EvaluateLowStock` sin dependencia de motor.
-- Puertos para leer stock/mínimo, buscar alerta abierta, obtener forecast e insertar alerta.
-- Adaptador Oracle como primer motor; mantener Oracle como persistencia inicial.
-- Eliminar efecto oculto del trigger únicamente en el esquema experimental y solo si se aprueba la equivalencia. Discovery/`SRC_OWNER` nunca se toca.
-- Contrato REST/OpenAPI solo si la demostración lo necesita; sería ficticio, ya que no hay API real en las exportaciones.
-- PostgreSQL queda para una fase posterior y secuencial; no es requisito para probar extracción inicial.
+- Caso de uso `EvaluateLowStock` con dominio independiente del motor.
+- Puerto de lectura de stock/mínimo, consulta de alerta abierta y forecast; puerto de escritura de alerta.
+- Adaptador Oracle como persistencia inicial; no escribir en Discovery ni en `SRC_OWNER`.
+- Retirar el trigger únicamente en un esquema experimental si BA y pruebas aprueban el cambio de límites transaccionales.
+- Contrato REST solo si la demostración lo necesita; sería ficticio porque los exports no contienen una API real.
+- PostgreSQL queda para otra etapa, secuencial y sujeta a aprobación; no es necesario para demostrar extracción inicial.
 
-## Criterios de aceptación por aprobar
+## Decisiones que bloquean el piloto
 
-1. La regla funcional y el comportamiento de alertas abiertas/resueltas están firmados por BA.
-2. Pruebas deterministas cubren stock arriba, igual y debajo del mínimo; alerta existente; historial resuelto; cambios multi-row; rollback e idempotencia concurrente acordada.
-3. Para cada fixture, las filas y errores Oracle de referencia coinciden con Java mediante aserciones; ninguna expectativa se genera desde la respuesta del modelo.
-4. Dominio compila sin JDBC, Oracle, PostgreSQL ni Hibernate; cambiar adaptador no cambia la regla.
-5. Se mide p50/p95 con datos sintéticos y umbral acordado antes de ejecutar; se registra cobertura PL/SQL de referencia.
-6. Existe reversión simple: el camino original sigue intacto fuera del ambiente desechable y el demo puede apagarse sin borrar evidencia.
+El BA/responsable funcional debe validar alertar por todo update bajo o solo por cruce; crear una alerta nueva ante historial resuelto; clave lógica y carreras concurrentes; la diferencia entre trigger y `RUN_REORDER_SCAN` (duplicación y piso de sugerido); pesos/ventana/fallback del forecast; y efectos autónomos/commit.
 
-## Representatividad y límites
+Las pruebas candidate observan el código actual, no resuelven estas decisiones ni equivalen a aprobación BA. No mover la regla ni cambiar su semántica hasta que las decisiones queden registradas.
 
-El camino toca la tabla de stock, productos/mínimo, alertas y una función de pronóstico; la fuente muestra una regla y escrituras. No hay estadísticas de llamadas ni tráfico en los exports, así que no se afirma frecuencia, criticidad, porcentaje cubierto o representatividad del ERP real. `RUN_REORDER_SCAN` también escribe alertas y aplica `GREATEST(pronóstico, reorder_min)`; el BA debe decidir si comparte o reemplaza la misma política antes de habilitar el piloto.
+## Criterios de aceptación a proponer
 
-## Prerrequisitos y recursos
+1. Requisitos firmados por BA y contrato/error semantics aprobados.
+2. Pruebas deterministas cubren arriba/igual/debajo del mínimo, abierta/resuelta, multi-row, rollback, concurrencia acordada, pedidos y recepciones.
+3. Cada fixture compara salidas Oracle y Java por filas, errores y efectos laterales.
+4. Dominio compila sin dependencias de Oracle/JDBC, PostgreSQL ni ORM.
+5. Se acuerdan cargas sintéticas y umbrales p50/p95 antes de medir.
+6. Existe reversión de despliegue que no toca Discovery ni la fuente original.
 
-- Crear `CHAR_BASELINE` y `CHAR_FIXED` en una instancia/volumen de prueba, no en Discovery; no conceder permisos de prueba a `DISCOVERY`.
-- Los exports no contienen las filas de seed originales. Usar el `seed-v2` sintético reproducible descrito en `CHARACTERIZATION_PLAN.md`, con `FIXED_DATE` para `SYSDATE` y regla explícita para `SYSTIMESTAMP`.
-- La instancia actual de Discovery usa el presupuesto local; para respetar 8 GiB, ejecutar Oracle de caracterización secuencialmente después de parar Discovery limpiamente sin tocar su volumen, o usar otro host. La decisión sobre pausar Discovery requiere autorización.
-- JDK 17 está instalado; framework, build y dependencias se aprueban con el plan. No desplegar.
+## Recursos y secuencia
+
+La caracterización se ejecutó en `sysman-oracle-discovery`, cuyo límite es 2.5 GiB; midió 2.435 GiB después de pruebas. No crear otra base simultánea en el host de 8 GiB. Un piloto PostgreSQL, si se aprueba, debe ejecutarse en una fase secuencial cuando no sea necesario Oracle o en otro host autorizado. No parar ni cambiar servicios externos sin decisión explícita.
 
 ## Reversión
 
-Todo corre en la instancia y volumen de caracterización. Mantener el trigger original en `CHAR_BASELINE`; la corrección vive solo en `CHAR_FIXED`. La prueba Java se ejecuta en paralelo lógico con Oracle a través de fixtures, no con dos bases pesadas simultáneas. No eliminar volumen ni evidencia sin aprobación.
+Los esquemas Oracle pueden reconstruirse sin tocar el usuario ni el volumen mediante los scripts descritos en [`CHARACTERIZATION_PLAN.md`](CHARACTERIZATION_PLAN.md). El candidate y los logs del profiler quedan guardados como evidencia; no borrar volúmenes, snapshots ni datos sin autorización.

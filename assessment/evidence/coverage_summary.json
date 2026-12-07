@@ -1,0 +1,44 @@
+{
+  "profiler": "DBMS_PROFILER",
+  "plsql_optimize_level": 1,
+  "runs": {
+    "CHAR_BASELINE": {
+      "run_id": 2,
+      "owner": "CHAR_BASELINE",
+      "comment": "LEGACY-001 baseline ORA-04098 reproduction"
+    },
+    "CHAR_CANDIDATE": {
+      "run_id": 3,
+      "owner": "CHAR_CANDIDATE",
+      "comment": "LEGACY-001 candidate characterization suite"
+    }
+  },
+  "line_coverage_definition": "distinct DBMS_PROFILER line rows; hit when TOTAL_OCCUR > 0",
+  "coverage_totals": {
+    "baseline": {
+      "executable_instrumented_lines": 69,
+      "executed_instrumented_lines": 11,
+      "line_coverage_pct": 15.94,
+      "assertions_passed": 6,
+      "assertions_expected": 6,
+      "seed_count_assertions_passed": 8
+    },
+    "candidate": {
+      "executable_instrumented_lines": 87,
+      "executed_instrumented_lines": 84,
+      "line_coverage_pct": 96.55,
+      "assertions_passed": 19,
+      "assertions_expected": 19,
+      "seed_count_assertions_passed": 8
+    }
+  },
+  "candidate_compile_assertions": {
+    "passed": 1,
+    "expected": 1
+  },
+  "business_rules_with_runtime_assertions": 7,
+  "business_rules_in_inventory": 9,
+  "branch_coverage": "not measured",
+  "ba_approval": "not simulated; functional decisions remain pending",
+  "date_anchor": "SYSDATE day captured at start and checked at end; FIXED_DATE remained NULL"
+}

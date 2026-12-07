@@ -1,0 +1,163 @@
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+Package created.
+
+
+Package body created.
+
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+Warning: Trigger created with compilation errors.
+
+Errors for TRIGGER TRG_STOCK_ALERT_CHECK:
+
+LINE/COL ERROR
+-------- -----------------------------------------------------------------
+9/9	 PL/SQL: Statement ignored
+9/32	 PLS-00405: subquery not allowed in this context
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+SEED_ASSERT|PASS|SUPPLIERS|2
+SEED_ASSERT|PASS|WAREHOUSES|2
+SEED_ASSERT|PASS|PRODUCTS|5
+SEED_ASSERT|PASS|PRODUCT_STOCK|6
+SEED_ASSERT|PASS|ORDERS|1
+SEED_ASSERT|PASS|ORDER_ITEMS|1
+SEED_ASSERT|PASS|LOW_STOCK_ALERTS|2
+SEED_ASSERT|PASS|STOCK_TXN_LOG|2
+SEED_ANCHOR_DAY|2026-12-07
+
+PL/SQL procedure successfully completed.

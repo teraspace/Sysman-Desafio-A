@@ -1,0 +1,42 @@
+-- DESTRUCTIVE only within the named characterization owner.
+-- Preserves PLSQL_PROFILER_* tables and all other schemas.
+SET DEFINE OFF
+WHENEVER SQLERROR EXIT SQL.SQLCODE
+DECLARE
+  PROCEDURE drop_if_present(p_ddl VARCHAR2) IS
+  BEGIN
+    EXECUTE IMMEDIATE p_ddl;
+  EXCEPTION
+    WHEN OTHERS THEN
+      IF SQLCODE NOT IN (-942, -2289, -4043, -4080) THEN RAISE; END IF;
+  END;
+BEGIN
+  IF USER <> 'CHAR_CANDIDATE' THEN RAISE_APPLICATION_ERROR(-20991, 'Wrong schema for restore'); END IF;
+  drop_if_present('DROP TRIGGER TRG_STOCK_ALERT_CHECK');
+  drop_if_present('DROP TRIGGER TRG_RESOLVE_ALERT_ON_RECEIPT');
+  drop_if_present('DROP TRIGGER TRG_ORDER_CANCEL_RESTOCK');
+  drop_if_present('DROP VIEW VW_TOP_MOVING_PRODUCTS');
+  drop_if_present('DROP VIEW VW_MONTHLY_CONSUMPTION');
+  drop_if_present('DROP VIEW VW_OPEN_REORDER_ALERTS');
+  drop_if_present('DROP VIEW VW_STOCK_HEALTH');
+  drop_if_present('DROP PACKAGE PKG_INVENTORY');
+  drop_if_present('DROP TABLE ORDER_ITEMS CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE ORDERS CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE LOW_STOCK_ALERTS CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE STOCK_TXN_LOG CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE PRODUCT_STOCK CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE PRODUCTS CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE WAREHOUSES CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP TABLE SUPPLIERS CASCADE CONSTRAINTS PURGE');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73065');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73068');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73071');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73077');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73080');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73083');
+  drop_if_present('DROP SEQUENCE ISEQ$$_73086');
+END;
+/
+@@schema_objects_candidate.sql
+@@../seed_v2.sql
+EXIT

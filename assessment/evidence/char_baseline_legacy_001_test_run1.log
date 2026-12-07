@@ -1,0 +1,15 @@
+ASSERTION|PASS|B-01-INVALID|exported trigger remains invalid with PLS-00405
+ASSERTION|PASS|B-02-PROFILER-START|DBMS_PROFILER started
+RUNTIME_ERROR|-4098|ORA-04098: trigger 'CHAR_BASELINE.TRG_STOCK_ALERT_CHECK' is
+invalid and failed re-validation
+ASSERTION|PASS|B-03-ORA-04098|PLACE_ORDER update must fail while the exported
+trigger is invalid
+ASSERTION|PASS|B-04-ROLLBACK-STOCK|stock stays at its pre-call quantity after
+package rollback
+ASSERTION|PASS|B-05-ROLLBACK-ORDER|order header and item are rolled back after
+the trigger error
+ASSERTION|PASS|B-06-PROFILER-STOP|DBMS_PROFILER stopped and flushed the baseline
+run
+PROFILER_RUN|1
+
+PL/SQL procedure successfully completed.

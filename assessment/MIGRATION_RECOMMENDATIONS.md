@@ -11,7 +11,7 @@
 | `PKG_INVENTORY.LOG_TXN` | **E** | Investigar si el log es auditoría contable, técnico o auxiliar; preservar semántica y retención antes de elegir Java, tabla/evento o función SQL. | La transacción autónoma y commits son parte del comportamiento actual. |
 | `TRG_ORDER_CANCEL_RESTOCK` | **A** | Convertir el efecto de cancelar pedido en operación explícita del caso de uso, con reposición y auditoría dentro de un límite acordado. | Probar atomicidad y stock ausente; eliminar trigger solo tras equivalencia y plan reversible. |
 | `TRG_RESOLVE_ALERT_ON_RECEIPT` | **A** | Hacer la resolución de alerta explícita junto con la recepción de stock si la regla se confirma. | El trigger responde a cualquier aumento de existencia, no solo a `RECEIPT`. |
-| `TRG_STOCK_ALERT_CHECK` | **E** | Mantener fuera de cualquier conversión hasta resolver el error de compilación y confirmar la regla deseada. Si se confirma, extraer como comportamiento explícito A. | No parchear el baseline para ocultar el fallo. |
+| `TRG_STOCK_ALERT_CHECK` | **E** | Mantener fuera de cualquier conversión hasta que BA confirme la regla. Existe parche mínimo probado solo en `CHAR_CANDIDATE`; si se confirma, extraer como comportamiento explícito A. | `CHAR_BASELINE` reproduce `PLS-00405`/`ORA-04098`; `CHAR_CANDIDATE` pasa la suite sintética. No se cambió `SRC_OWNER`. |
 | Cuatro vistas (`VW_*`) | **C** | Tratar como consultas/read models declarativos. Evaluar si conservar vistas portables o mover consulta al adaptador según contrato y rendimiento medido. | `ROWNUM`, `SYSDATE`, agregación y límites requieren equivalencia en PostgreSQL. |
 | Ocho tablas, PK/FK/CHECK/UNIQUE | **B** | Conservar Oracle durante extracción inicial; luego certificar esquema equivalente en PostgreSQL. | Resolver integridad de alertas y log, tipos/cantidades, identidad y claves. |
 | Nueve índices y siete secuencias de identidad | **B** | Llevar solo los índices respaldados por consulta/plan; mapear identidad de forma portable y conservar semillas sin colisiones. | No existe carga representativa ni planes de ejecución. |
@@ -19,7 +19,7 @@
 
 **D = ninguno** por ahora. No hay aprobación funcional ni evidencia de uso que permita retirar elementos. Las clases no indican que la conversión ya haya ocurrido.
 
-El candidato de proceso para piloto es **evaluar stock bajo y generar alerta** (trigger + forecast), no el cálculo aislado. Se mantiene condicional a caracterización de `LEGACY-001` y validación del BA; alcance y límites en [`PILOT_PROPOSAL.md`](PILOT_PROPOSAL.md).
+El candidato de proceso para piloto seleccionado es **evaluar stock bajo y generar alerta** (trigger + forecast). La caracterización técnica está completa; el piloto sigue condicionado a las decisiones de BA y aprobación específica. Alcance y límites en [`PILOT_PROPOSAL.md`](PILOT_PROPOSAL.md).
 
 ## Arquitectura incremental sugerida
 

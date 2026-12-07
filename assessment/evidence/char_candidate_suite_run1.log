@@ -1,0 +1,41 @@
+ASSERTION|PASS|C-00-PROFILER-START|DBMS_PROFILER started
+ASSERTION|PASS|C-01-FORECAST-WEIGHTED|relative ISSUE dates yield CEIL(weighted
+daily demand * lead time * 1.2)=64
+ASSERTION|PASS|C-02-FORECAST-FALLBACK|no supplier and no ISSUE rows use fallback
+lead time with zero demand
+ASSERTION|PASS|C-03-THRESHOLD-EQUAL|quantity equal to minimum creates one alert
+with the forecast quantity
+ASSERTION|PASS|C-04-ABOVE-MINIMUM|quantity above minimum does not create an
+alert
+ASSERTION|PASS|C-05-OPEN-ALERT-DEDUP|existing unresolved alert is not duplicated
+by this trigger
+ASSERTION|PASS|C-06-RESOLVED-HISTORY|resolved history remains and a new
+unresolved alert is created
+ASSERTION|PASS|C-07-MULTI-ROW|both product/warehouse rows create one alert in
+one statement
+ASSERTION|PASS|C-08-ROLLBACK-IN-TRANSACTION|uncommitted stock update is visible
+inside the transaction
+ASSERTION|PASS|C-09-ROLLBACK-RESTORES|rollback restores stock and does not
+remove the prior alert
+ASSERTION|PASS|C-10-INSUFFICIENT-STOCK|insufficient-stock error is -20001 and
+leaves order and stock unchanged
+ASSERTION|PASS|C-11-PLACE-ORDER-SUCCESS|successful order changes stock, creates
+item, and records autonomous issue log
+ASSERTION|PASS|C-12-RECEIVE-MATCHED|matched MERGE row increases stock and
+records receipt
+ASSERTION|PASS|C-13-RECEIVE-NOT-MATCHED|unmatched MERGE branch inserts a new
+stock row
+ASSERTION|PASS|C-14-CANCEL-RESTOCK|cancel trigger autonomously restocks and
+records adjustment
+ASSERTION|PASS|C-15-RECEIPT-RESOLVES|receipt above minimum resolves the existing
+open alert
+ASSERTION|PASS|C-16-SCAN-DUPLICATES|scan inserts another alert despite an
+existing open row and floors suggestion to minimum
+ASSERTION|PASS|C-17-TIME-ANCHOR|day anchor did not cross midnight; no FIXED_DATE
+change was used
+ASSERTION|PASS|C-18-PROFILER-STOP|DBMS_PROFILER stopped and flushed the
+candidate run
+PROFILER_RUN|1
+ASSERTION_COUNT|19
+
+PL/SQL procedure successfully completed.

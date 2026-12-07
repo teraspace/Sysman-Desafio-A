@@ -25,7 +25,7 @@
     "activated_as_default": false
   },
   "oracle_database_free": {
-    "status": "running and healthy; isolated Discovery completed",
+    "status": "running and healthy; Discovery preserved; CHAR characterization completed in the same PDB",
     "image": "container-registry.oracle.com/database/free:23.26.3.0-arm64",
     "manifest_digest": "sha256:844b2cdb95c4cc120f549ff3b2aa36c191c8c9244bf90e6082971aaa6355f6d8",
     "digest": "sha256:844b2cdb95c4cc120f549ff3b2aa36c191c8c9244bf90e6082971aaa6355f6d8",
@@ -46,8 +46,8 @@
       "log_max_files": 2
     },
     "data_volume": "sysman-oracle-discovery-data",
-    "seed_state": "partial; 05_seed_data_and_demo.sql stopped with ORA-04098 at PKG_INVENTORY.PLACE_ORDER; not rerun",
-    "clean_restore_snapshot": "not created",
+    "seed_state": "SRC_OWNER remains the original partial seed after ORA-04098 and was not rerun; CHAR_BASELINE and CHAR_CANDIDATE each have a full synthetic seed-v2 restored after tests",
+    "clean_restore_snapshot": "no SRC_OWNER snapshot created; schema-local restores for CHAR_BASELINE and CHAR_CANDIDATE were executed and verified",
     "discovery_access_verified": {
       "system_privileges": ["CREATE SESSION"],
       "role_grants": 0,
@@ -55,5 +55,29 @@
       "direct_src_owner_object_grants": 0,
       "catalog_views_valid_read_only": 29
     }
+  },
+  "characterization": {
+    "authorized_scope": "existing Oracle instance only; no new Oracle container or volume",
+    "pdb": "FREEPDB1",
+    "schemas": ["CHAR_BASELINE", "CHAR_CANDIDATE"],
+    "schema_quota_mb_each": 20,
+    "dbms_profiler": {
+      "enabled": true,
+      "baseline_run_ids": [1, 2],
+      "candidate_run_ids": [1, 2, 3],
+      "baseline_line_coverage": "11/69 (15.94%); invalid trigger denominator N/A",
+      "candidate_line_coverage": "84/87 (96.55%)"
+    },
+    "fixed_date": "NULL before/after; not modified",
+    "protected_schema_snapshot_sha256": "7ea0b662109190884093057ad32434e201ec0a97ec2b5ac677eaaaf9f9e38311",
+    "cross_dependencies_grants_synonyms": 0,
+    "database_links": 0,
+    "java_pilot": "not started",
+    "postgresql_lab": "not started"
+  },
+  "host_services_observed": {
+    "postgresql_17": "pre-existing Homebrew service active; process/service status inspected; no SQL executed and service state unchanged",
+    "oracle_container_memory_sample_after_tests": "2.435 GiB / 2.5 GiB",
+    "simultaneous_new_database": false
   }
 }
