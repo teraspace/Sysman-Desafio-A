@@ -144,6 +144,17 @@ def parse_csv_result(result: dict[str, Any]) -> list[dict[str, str]]:
     return data
 
 
+def query_columns(query: str) -> list[str]:
+    """Derive CSV headings for SELECTs that return no rows."""
+    select_list = query.strip()[len("SELECT ") :].split(" FROM ", 1)[0]
+    columns: list[str] = []
+    for expression in select_list.split(","):
+        alias = re.search(r"\bAS\s+([A-Z][A-Z0-9_$#]*)\s*$", expression, re.I)
+        label = alias.group(1) if alias else expression.strip().split(".")[-1]
+        columns.append(label.strip().strip('"').upper())
+    return columns
+
+
 def main() -> None:
     for query in QUERIES.values():
         validate_query(query)
@@ -199,9 +210,13 @@ def main() -> None:
             )
             records = parse_csv_result(result)
             with (OUTPUT_DIR / f"{name}.csv").open("w", encoding="utf-8", newline="") as handle:
-                writer = csv.DictWriter(handle, fieldnames=list(records[0]) if records else [])
+                writer = csv.DictWriter(
+                    handle,
+                    fieldnames=list(records[0]) if records else query_columns(query),
+                    lineterminator="\n",
+                )
+                writer.writeheader()
                 if records:
-                    writer.writeheader()
                     writer.writerows(records)
             (OUTPUT_DIR / f"{name}.json").write_text(
                 json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

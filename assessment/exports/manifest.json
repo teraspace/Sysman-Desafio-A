@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T16:46:43-05:00",
+  "generated_at": "2026-12-07T17:06:15-05:00",
   "database_user": "DISCOVERY",
   "scope": "SRC_OWNER through filtered, read-only DISCOVERY_CATALOG views",
   "sqlcl_restrict_level": 4,
