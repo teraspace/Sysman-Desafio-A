@@ -41,3 +41,10 @@
 - No se invocaron procedimientos de negocio desde la cuenta `DISCOVERY`; el comportamiento funcional descrito se deriva de fuente recuperada por Oracle y sigue sin caracterización ejecutada.
 - El catálogo y exportador sí cubren materialized views, columnas virtuales/ocultas e índices por expresión; las consultas devolvieron cero filas en este fixture.
 - No empezó el piloto Java/PostgreSQL. Requiere aprobación específica del proceso, el alcance, dependencias y plan de pruebas según `missions/PILOT.md`.
+
+## 2026-12-07 — Registro LEGACY-001 y plan (documentación únicamente)
+
+- Se continuó la ingeniería inversa usando exclusivamente `assessment/exports/*.csv` y `manifest.json` producidos por Oracle. No se consultó el checkout de referencia ni se usó el log de seed como evidencia del defecto.
+- Se registró `LEGACY-001`: objeto `TRG_STOCK_ALERT_CHECK` `INVALID`, metadata del trigger `ENABLED`, error `PLS-00405` en `errors.csv`, fuente con subconsulta escalar en condición `IF`, y dependencias directas de `dependencies.csv`. La exportación no contiene telemetría de ejecución; impacto runtime se mantiene inferido/pendiente.
+- Se preparó [`CHARACTERIZATION_PLAN.md`](CHARACTERIZATION_PLAN.md) y se seleccionó provisionalmente el flujo stock-bajo-a-alerta para el piloto. Incluye reconstrucción baseline/corregida, `seed-v2` sintético, pruebas, cobertura y compuerta BA.
+- No se creó esquema, no se modificó `SRC_OWNER`, no se alteró el ambiente original Discovery, y no se inició ninguna instancia Oracle/PostgreSQL. Este plan se presenta para revisión antes de solicitar autorización de ejecución.

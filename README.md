@@ -17,6 +17,7 @@ Laboratorio aislado para evaluar, con un fixture público y datos sintéticos, l
 - [Inventario](assessment/INVENTORY.md) · [Volumetría](assessment/VOLUMETRY.md)
 - [Grafo de dependencias](assessment/DEPENDENCIES.md) · [Riesgos](assessment/RISK_ASSESSMENT.md)
 - [Reglas recuperadas](assessment/BUSINESS_RULES.md) · [Cobertura](assessment/COVERAGE_REPORT.md)
+- [Defectos legacy](assessment/LEGACY_DEFECTS.md) · [Plan de caracterización](assessment/CHARACTERIZATION_PLAN.md)
 - [Clasificación de migración](assessment/MIGRATION_RECOMMENDATIONS.md)
 - [Propuesta de piloto](assessment/PILOT_PROPOSAL.md) · [Costo de IA](assessment/COST_ESTIMATION.md)
 - [Validación de IA](assessment/VALIDATION_REPORT.md) · [Registro de ejecución](assessment/EXECUTION_LOG.md)
