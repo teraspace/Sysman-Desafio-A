@@ -1,0 +1,59 @@
+{
+  "recorded_at": "2026-12-07",
+  "jdk": {
+    "vendor": "Eclipse Temurin",
+    "version": "17.0.21.1+2",
+    "architecture": "macOS aarch64",
+    "archive_sha256": "2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109",
+    "installation_scope": "user-local, outside repository"
+  },
+  "sqlcl": {
+    "version": "26.3.2.0",
+    "build": "26.3.2.330.1443",
+    "download_source": "https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-latest.zip",
+    "archive_sha256": "3b808a192e86b1bba07c9d80c7378c555c6150f72cfe65a7ec3403a873e5bf69",
+    "installation_scope": "user-local, outside repository"
+  },
+  "colima": {
+    "profile": "sysman-lab",
+    "vm_type": "vz",
+    "architecture": "aarch64",
+    "cpus": 2,
+    "memory_gib": 4,
+    "data_disk_gib": 32,
+    "docker_context": "colima-sysman-lab",
+    "activated_as_default": false
+  },
+  "oracle_database_free": {
+    "status": "running and healthy; isolated Discovery completed",
+    "image": "container-registry.oracle.com/database/free:23.26.3.0-arm64",
+    "manifest_digest": "sha256:844b2cdb95c4cc120f549ff3b2aa36c191c8c9244bf90e6082971aaa6355f6d8",
+    "digest": "sha256:844b2cdb95c4cc120f549ff3b2aa36c191c8c9244bf90e6082971aaa6355f6d8",
+    "architecture": "linux/arm64",
+    "image_size_bytes": 3527751518,
+    "expanded_size_reported": "13.08 GB (Docker system df)",
+    "oracle_version": "23.26.3.0.0",
+    "pdb": "FREEPDB1",
+    "container": {
+      "name": "sysman-oracle-discovery",
+      "health": "healthy",
+      "port_binding": "127.0.0.1:1521:1521/tcp",
+      "cpus": 2,
+      "memory_bytes": 2684354560,
+      "shm_bytes": 1073741824,
+      "log_driver": "local",
+      "log_max_size": "10m",
+      "log_max_files": 2
+    },
+    "data_volume": "sysman-oracle-discovery-data",
+    "seed_state": "partial; 05_seed_data_and_demo.sql stopped with ORA-04098 at PKG_INVENTORY.PLACE_ORDER; not rerun",
+    "clean_restore_snapshot": "not created",
+    "discovery_access_verified": {
+      "system_privileges": ["CREATE SESSION"],
+      "role_grants": 0,
+      "curated_select_grants": 29,
+      "direct_src_owner_object_grants": 0,
+      "catalog_views_valid_read_only": 29
+    }
+  }
+}

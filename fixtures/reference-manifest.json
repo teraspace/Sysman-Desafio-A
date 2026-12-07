@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/itshussainsprojects/smart-inventory-plsql",
+  "commit": "9e5c042c7fb0d35b6921d6e869c780b6e2dbe761",
+  "license": "MIT",
+  "retrieved_at": "2026-12-07",
+  "use": "synthetic Oracle discovery and modernization lab fixture",
+  "discovery_boundary": "source checkout is used only by the one-shot loader and removed before Discovery; the agent reads code through authorized Oracle metadata/source access",
+  "loader_files_sha256": {
+    "01_schema.sql": "8e6ec32783fd7aa6352f3db197e9c6f655690c760c4c44169089e36ba743efc4",
+    "02_package_inventory.sql": "08760049d0ebad5597bf29c1f54f0b337965ac36b0e2baafdb6665667c97ae88",
+    "03_triggers.sql": "6211958ff91fe5e32e318618d01ead1f5268776002ed3bcab2dda570fd37c902",
+    "04_views_reports.sql": "995aa1c87501b5d33dd1507b90af6fd65bd3d77298412b4258fc14821eb83a29",
+    "05_seed_data_and_demo.sql": "616f4d14279ba14cf1f47ebcdc93c27c8f6ee2ab03845057fa4aaed49858cef6"
+  }
+}
