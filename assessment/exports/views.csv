@@ -1,0 +1,52 @@
+OWNER,VIEW_NAME,TEXT_LENGTH,TEXT_VC,READ_ONLY
+SRC_OWNER,VW_MONTHLY_CONSUMPTION,287,"SELECT
+    p.sku,
+    p.product_name,
+    TO_CHAR(l.txn_time, 'YYYY-MM') AS txn_month,
+    SUM(ABS(l.qty_change)) AS units_issued
+FROM stock_txn_log l
+JOIN products p ON p.product_id = l.product_id
+WHERE l.txn_type = 'ISSUE'
+GROUP BY p.sku, p.product_name, TO_CHAR(l.txn_time, 'YYYY-MM')",N
+SRC_OWNER,VW_OPEN_REORDER_ALERTS,381,"SELECT
+    a.alert_id,
+    p.sku,
+    p.product_name,
+    w.warehouse_name,
+    a.qty_on_hand,
+    a.suggested_qty,
+    s.supplier_name,
+    s.lead_time_days,
+    a.raised_on
+FROM low_stock_alerts a
+JOIN products p ON p.product_id = a.product_id
+JOIN warehouses w ON w.warehouse_id = a.warehouse_id
+LEFT JOIN suppliers s ON s.supplier_id = p.supplier_id
+WHERE a.resolved_flag = 'N'",N
+SRC_OWNER,VW_STOCK_HEALTH,413,"SELECT
+    p.sku,
+    p.product_name,
+    w.warehouse_name,
+    ps.qty_on_hand,
+    p.reorder_min,
+    CASE
+        WHEN ps.qty_on_hand = 0 THEN 'OUT OF STOCK'
+        WHEN ps.qty_on_hand <= p.reorder_min THEN 'LOW STOCK'
+        ELSE 'HEALTHY'
+    END AS stock_status,
+    ps.last_updated
+FROM product_stock ps
+JOIN products p ON p.product_id = ps.product_id
+JOIN warehouses w ON w.warehouse_id = ps.warehouse_id",N
+SRC_OWNER,VW_TOP_MOVING_PRODUCTS,389,"SELECT ""SKU"",""PRODUCT_NAME"",""UNITS_ISSUED_30D"" FROM (
+    SELECT
+        p.sku,
+        p.product_name,
+        SUM(ABS(l.qty_change)) AS units_issued_30d
+    FROM stock_txn_log l
+    JOIN products p ON p.product_id = l.product_id
+    WHERE l.txn_type = 'ISSUE'
+      AND l.txn_time >= SYSDATE - 30
+    GROUP BY p.sku, p.product_name
+    ORDER BY units_issued_30d DESC
+) WHERE ROWNUM <= 10",N

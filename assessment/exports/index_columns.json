@@ -1,0 +1,112 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008701",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "ALERT_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008679",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "COLUMN_NAME": "ORDER_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008686",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDER_ITEMS",
+    "COLUMN_NAME": "ORDER_ITEM_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008665",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008666",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "SKU",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "40",
+    "CHAR_LENGTH": "40",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "PK_PRODUCT_STOCK",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "PK_PRODUCT_STOCK",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COLUMN_POSITION": "2",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008694",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "LOG_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008655",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "SUPPLIERS",
+    "COLUMN_NAME": "SUPPLIER_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "INDEX_NAME": "SYS_C008658",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "WAREHOUSES",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COLUMN_POSITION": "1",
+    "COLUMN_LENGTH": "22",
+    "CHAR_LENGTH": "0",
+    "DESCEND": "ASC"
+  }
+]

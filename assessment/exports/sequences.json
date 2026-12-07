@@ -1,0 +1,79 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73065",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "21"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73068",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "21"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73071",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "21"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73077",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "21"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73080",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "21"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73083",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEQUENCE_NAME": "ISEQ$$_73086",
+    "MIN_VALUE": "1",
+    "MAX_VALUE": "9999999999999999999999999999",
+    "INCREMENT_BY": "1",
+    "CYCLE_FLAG": "N",
+    "ORDER_FLAG": "N",
+    "CACHE_SIZE": "20",
+    "LAST_NUMBER": "1"
+  }
+]

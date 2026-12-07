@@ -1,0 +1,30 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "VIEW_NAME": "VW_MONTHLY_CONSUMPTION",
+    "TEXT_LENGTH": "287",
+    "TEXT_VC": "SELECT\n    p.sku,\n    p.product_name,\n    TO_CHAR(l.txn_time, 'YYYY-MM') AS txn_month,\n    SUM(ABS(l.qty_change)) AS units_issued\nFROM stock_txn_log l\nJOIN products p ON p.product_id = l.product_id\nWHERE l.txn_type = 'ISSUE'\nGROUP BY p.sku, p.product_name, TO_CHAR(l.txn_time, 'YYYY-MM')",
+    "READ_ONLY": "N"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "VIEW_NAME": "VW_OPEN_REORDER_ALERTS",
+    "TEXT_LENGTH": "381",
+    "TEXT_VC": "SELECT\n    a.alert_id,\n    p.sku,\n    p.product_name,\n    w.warehouse_name,\n    a.qty_on_hand,\n    a.suggested_qty,\n    s.supplier_name,\n    s.lead_time_days,\n    a.raised_on\nFROM low_stock_alerts a\nJOIN products p ON p.product_id = a.product_id\nJOIN warehouses w ON w.warehouse_id = a.warehouse_id\nLEFT JOIN suppliers s ON s.supplier_id = p.supplier_id\nWHERE a.resolved_flag = 'N'",
+    "READ_ONLY": "N"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "VIEW_NAME": "VW_STOCK_HEALTH",
+    "TEXT_LENGTH": "413",
+    "TEXT_VC": "SELECT\n    p.sku,\n    p.product_name,\n    w.warehouse_name,\n    ps.qty_on_hand,\n    p.reorder_min,\n    CASE\n        WHEN ps.qty_on_hand = 0 THEN 'OUT OF STOCK'\n        WHEN ps.qty_on_hand <= p.reorder_min THEN 'LOW STOCK'\n        ELSE 'HEALTHY'\n    END AS stock_status,\n    ps.last_updated\nFROM product_stock ps\nJOIN products p ON p.product_id = ps.product_id\nJOIN warehouses w ON w.warehouse_id = ps.warehouse_id",
+    "READ_ONLY": "N"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "VIEW_NAME": "VW_TOP_MOVING_PRODUCTS",
+    "TEXT_LENGTH": "389",
+    "TEXT_VC": "SELECT \"SKU\",\"PRODUCT_NAME\",\"UNITS_ISSUED_30D\" FROM (\n    SELECT\n        p.sku,\n        p.product_name,\n        SUM(ABS(l.qty_change)) AS units_issued_30d\n    FROM stock_txn_log l\n    JOIN products p ON p.product_id = l.product_id\n    WHERE l.txn_type = 'ISSUE'\n      AND l.txn_time >= SYSDATE - 30\n    GROUP BY p.sku, p.product_name\n    ORDER BY units_issued_30d DESC\n) WHERE ROWNUM <= 10",
+    "READ_ONLY": "N"
+  }
+]

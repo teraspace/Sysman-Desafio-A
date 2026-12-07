@@ -1,0 +1,380 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "ALERT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "QTY_ON_HAND",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "RAISED_ON",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "RESOLVED_FLAG",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "SUGGESTED_QTY",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "COLUMN_NAME": "ORDER_DATE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "COLUMN_NAME": "ORDER_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "COLUMN_NAME": "STATUS",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDER_ITEMS",
+    "COLUMN_NAME": "ORDER_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDER_ITEMS",
+    "COLUMN_NAME": "ORDER_ITEM_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDER_ITEMS",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDER_ITEMS",
+    "COLUMN_NAME": "QTY_ORDERED",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "ACTIVE_FLAG",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "PRODUCT_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "REORDER_MIN",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "SKU",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "SUPPLIER_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "COLUMN_NAME": "UNIT_PRICE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "COLUMN_NAME": "LAST_UPDATED",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "COLUMN_NAME": "QTY_ON_HAND",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "LOG_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "PERFORMED_BY",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "PRODUCT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "QTY_CHANGE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "TXN_TIME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "TXN_TYPE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "SUPPLIERS",
+    "COLUMN_NAME": "CONTACT_EMAIL",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "SUPPLIERS",
+    "COLUMN_NAME": "LEAD_TIME_DAYS",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "SUPPLIERS",
+    "COLUMN_NAME": "SUPPLIER_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "SUPPLIERS",
+    "COLUMN_NAME": "SUPPLIER_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_MONTHLY_CONSUMPTION",
+    "COLUMN_NAME": "PRODUCT_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_MONTHLY_CONSUMPTION",
+    "COLUMN_NAME": "SKU",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_MONTHLY_CONSUMPTION",
+    "COLUMN_NAME": "TXN_MONTH",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_MONTHLY_CONSUMPTION",
+    "COLUMN_NAME": "UNITS_ISSUED",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "ALERT_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "LEAD_TIME_DAYS",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "PRODUCT_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "QTY_ON_HAND",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "RAISED_ON",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "SKU",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "SUGGESTED_QTY",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "SUPPLIER_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "COLUMN_NAME": "WAREHOUSE_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "LAST_UPDATED",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "PRODUCT_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "QTY_ON_HAND",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "REORDER_MIN",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "SKU",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "STOCK_STATUS",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "COLUMN_NAME": "WAREHOUSE_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_TOP_MOVING_PRODUCTS",
+    "COLUMN_NAME": "PRODUCT_NAME",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_TOP_MOVING_PRODUCTS",
+    "COLUMN_NAME": "SKU",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_TOP_MOVING_PRODUCTS",
+    "COLUMN_NAME": "UNITS_ISSUED_30D",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "WAREHOUSES",
+    "COLUMN_NAME": "LOCATION",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "WAREHOUSES",
+    "COLUMN_NAME": "WAREHOUSE_ID",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "WAREHOUSES",
+    "COLUMN_NAME": "WAREHOUSE_NAME",
+    "COMMENTS": ""
+  }
+]

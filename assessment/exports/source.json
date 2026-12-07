@@ -1,0 +1,1857 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "1",
+    "TEXT": "PACKAGE pkg_inventory AS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "2",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "3",
+    "TEXT": "    -- Places a new sales order and its line items in one transaction\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "4",
+    "TEXT": "    PROCEDURE place_order (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "5",
+    "TEXT": "        p_warehouse_id  IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "6",
+    "TEXT": "        p_product_id    IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "7",
+    "TEXT": "        p_qty           IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "8",
+    "TEXT": "        p_order_id      OUT NUMBER\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "9",
+    "TEXT": "    );\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "10",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "11",
+    "TEXT": "    -- Receives stock from a supplier (goods-in)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "12",
+    "TEXT": "    PROCEDURE receive_stock (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "13",
+    "TEXT": "        p_product_id    IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "14",
+    "TEXT": "        p_warehouse_id  IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "15",
+    "TEXT": "        p_qty           IN NUMBER\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "16",
+    "TEXT": "    );\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "17",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "18",
+    "TEXT": "    -- Weighted moving average forecast -> suggested reorder quantity\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "19",
+    "TEXT": "    FUNCTION forecast_reorder_qty (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "20",
+    "TEXT": "        p_product_id    IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "21",
+    "TEXT": "        p_warehouse_id  IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "22",
+    "TEXT": "        p_lookback_days IN NUMBER DEFAULT 30\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "23",
+    "TEXT": "    ) RETURN NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "24",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "25",
+    "TEXT": "    -- Runs forecast for every product/warehouse and raises alerts\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "26",
+    "TEXT": "    PROCEDURE run_reorder_scan;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "27",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE",
+    "LINE": "28",
+    "TEXT": "END pkg_inventory;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "1",
+    "TEXT": "PACKAGE BODY pkg_inventory AS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "2",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "3",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "4",
+    "TEXT": "    -- Internal helper: writes to the audit log via autonomous\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "5",
+    "TEXT": "    -- transaction so the log entry persists even if the caller's\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "6",
+    "TEXT": "    -- transaction later rolls back.\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "7",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "8",
+    "TEXT": "    PROCEDURE log_txn (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "9",
+    "TEXT": "        p_product_id   IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "10",
+    "TEXT": "        p_warehouse_id IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "11",
+    "TEXT": "        p_txn_type     IN VARCHAR2,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "12",
+    "TEXT": "        p_qty_change   IN NUMBER\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "13",
+    "TEXT": "    ) IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "14",
+    "TEXT": "        PRAGMA AUTONOMOUS_TRANSACTION;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "15",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "16",
+    "TEXT": "        INSERT INTO stock_txn_log (product_id, warehouse_id, txn_type, qty_change)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "17",
+    "TEXT": "        VALUES (p_product_id, p_warehouse_id, p_txn_type, p_qty_change);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "18",
+    "TEXT": "        COMMIT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "19",
+    "TEXT": "    END log_txn;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "20",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "21",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "22",
+    "TEXT": "    PROCEDURE place_order (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "23",
+    "TEXT": "        p_warehouse_id  IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "24",
+    "TEXT": "        p_product_id    IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "25",
+    "TEXT": "        p_qty           IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "26",
+    "TEXT": "        p_order_id      OUT NUMBER\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "27",
+    "TEXT": "    ) IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "28",
+    "TEXT": "        v_available NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "29",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "30",
+    "TEXT": "        SELECT qty_on_hand INTO v_available\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "31",
+    "TEXT": "        FROM product_stock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "32",
+    "TEXT": "        WHERE product_id = p_product_id AND warehouse_id = p_warehouse_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "33",
+    "TEXT": "        FOR UPDATE;  -- lock the row to prevent race conditions on concurrent orders\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "34",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "35",
+    "TEXT": "        IF v_available < p_qty THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "36",
+    "TEXT": "            RAISE_APPLICATION_ERROR(-20001,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "37",
+    "TEXT": "                'Insufficient stock: available ' || v_available || ', requested ' || p_qty);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "38",
+    "TEXT": "        END IF;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "39",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "40",
+    "TEXT": "        INSERT INTO orders (warehouse_id) VALUES (p_warehouse_id)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "41",
+    "TEXT": "        RETURNING order_id INTO p_order_id;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "42",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "43",
+    "TEXT": "        INSERT INTO order_items (order_id, product_id, qty_ordered)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "44",
+    "TEXT": "        VALUES (p_order_id, p_product_id, p_qty);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "45",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "46",
+    "TEXT": "        UPDATE product_stock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "47",
+    "TEXT": "        SET qty_on_hand = qty_on_hand - p_qty, last_updated = SYSDATE\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "48",
+    "TEXT": "        WHERE product_id = p_product_id AND warehouse_id = p_warehouse_id;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "49",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "50",
+    "TEXT": "        UPDATE orders SET status = 'FULFILLED' WHERE order_id = p_order_id;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "51",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "52",
+    "TEXT": "        log_txn(p_product_id, p_warehouse_id, 'ISSUE', -p_qty);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "53",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "54",
+    "TEXT": "        COMMIT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "55",
+    "TEXT": "    EXCEPTION\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "56",
+    "TEXT": "        WHEN OTHERS THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "57",
+    "TEXT": "            ROLLBACK;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "58",
+    "TEXT": "            RAISE;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "59",
+    "TEXT": "    END place_order;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "60",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "61",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "62",
+    "TEXT": "    PROCEDURE receive_stock (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "63",
+    "TEXT": "        p_product_id    IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "64",
+    "TEXT": "        p_warehouse_id  IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "65",
+    "TEXT": "        p_qty           IN NUMBER\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "66",
+    "TEXT": "    ) IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "67",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "68",
+    "TEXT": "        MERGE INTO product_stock ps\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "69",
+    "TEXT": "        USING (SELECT p_product_id AS product_id, p_warehouse_id AS warehouse_id FROM dual) src\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "70",
+    "TEXT": "        ON (ps.product_id = src.product_id AND ps.warehouse_id = src.warehouse_id)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "71",
+    "TEXT": "        WHEN MATCHED THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "72",
+    "TEXT": "            UPDATE SET qty_on_hand = qty_on_hand + p_qty, last_updated = SYSDATE\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "73",
+    "TEXT": "        WHEN NOT MATCHED THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "74",
+    "TEXT": "            INSERT (product_id, warehouse_id, qty_on_hand, last_updated)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "75",
+    "TEXT": "            VALUES (p_product_id, p_warehouse_id, p_qty, SYSDATE);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "76",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "77",
+    "TEXT": "        log_txn(p_product_id, p_warehouse_id, 'RECEIPT', p_qty);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "78",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "79",
+    "TEXT": "        COMMIT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "80",
+    "TEXT": "    EXCEPTION\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "81",
+    "TEXT": "        WHEN OTHERS THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "82",
+    "TEXT": "            ROLLBACK;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "83",
+    "TEXT": "            RAISE;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "84",
+    "TEXT": "    END receive_stock;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "85",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "86",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "87",
+    "TEXT": "    -- Forecast engine: gives more weight to recent consumption days\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "88",
+    "TEXT": "    -- (a simple linear-weighted moving average), then adds a buffer\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "89",
+    "TEXT": "    -- proportional to the supplier's lead time.\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "90",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "91",
+    "TEXT": "    FUNCTION forecast_reorder_qty (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "92",
+    "TEXT": "        p_product_id    IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "93",
+    "TEXT": "        p_warehouse_id  IN NUMBER,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "94",
+    "TEXT": "        p_lookback_days IN NUMBER DEFAULT 30\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "95",
+    "TEXT": "    ) RETURN NUMBER IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "96",
+    "TEXT": "        v_weighted_daily_avg NUMBER := 0;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "97",
+    "TEXT": "        v_lead_time          NUMBER := 7;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "98",
+    "TEXT": "        v_suggested_qty      NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "99",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "100",
+    "TEXT": "        -- Weighted moving average: each day's consumption is weighted\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "101",
+    "TEXT": "        -- by recency (day 1 ago = weight 30, day 30 ago = weight 1)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "102",
+    "TEXT": "        SELECT NVL(SUM(daily_qty * weight) / NULLIF(SUM(weight), 0), 0)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "103",
+    "TEXT": "        INTO v_weighted_daily_avg\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "104",
+    "TEXT": "        FROM (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "105",
+    "TEXT": "            SELECT\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "106",
+    "TEXT": "                TRUNC(txn_time) AS txn_day,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "107",
+    "TEXT": "                SUM(ABS(qty_change)) AS daily_qty,\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "108",
+    "TEXT": "                (p_lookback_days - (TRUNC(SYSDATE) - TRUNC(txn_time))) AS weight\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "109",
+    "TEXT": "            FROM stock_txn_log\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "110",
+    "TEXT": "            WHERE product_id = p_product_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "111",
+    "TEXT": "              AND warehouse_id = p_warehouse_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "112",
+    "TEXT": "              AND txn_type = 'ISSUE'\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "113",
+    "TEXT": "              AND txn_time >= SYSDATE - p_lookback_days\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "114",
+    "TEXT": "            GROUP BY TRUNC(txn_time)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "115",
+    "TEXT": "        );\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "116",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "117",
+    "TEXT": "        BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "118",
+    "TEXT": "            SELECT s.lead_time_days INTO v_lead_time\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "119",
+    "TEXT": "            FROM products p JOIN suppliers s ON s.supplier_id = p.supplier_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "120",
+    "TEXT": "            WHERE p.product_id = p_product_id;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "121",
+    "TEXT": "        EXCEPTION\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "122",
+    "TEXT": "            WHEN NO_DATA_FOUND THEN v_lead_time := 7;  -- fallback default\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "123",
+    "TEXT": "        END;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "124",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "125",
+    "TEXT": "        -- Suggested qty = expected demand during lead time + 20% safety buffer\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "126",
+    "TEXT": "        v_suggested_qty := CEIL(v_weighted_daily_avg * v_lead_time * 1.2);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "127",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "128",
+    "TEXT": "        RETURN v_suggested_qty;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "129",
+    "TEXT": "    END forecast_reorder_qty;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "130",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "131",
+    "TEXT": "    -- -----------------------------------------------------------------\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "132",
+    "TEXT": "    PROCEDURE run_reorder_scan IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "133",
+    "TEXT": "        v_suggested NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "134",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "135",
+    "TEXT": "        FOR r IN (\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "136",
+    "TEXT": "            SELECT ps.product_id, ps.warehouse_id, ps.qty_on_hand, p.reorder_min\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "137",
+    "TEXT": "            FROM product_stock ps\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "138",
+    "TEXT": "            JOIN products p ON p.product_id = ps.product_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "139",
+    "TEXT": "            WHERE p.active_flag = 'Y'\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "140",
+    "TEXT": "        ) LOOP\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "141",
+    "TEXT": "            IF r.qty_on_hand <= r.reorder_min THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "142",
+    "TEXT": "                v_suggested := pkg_inventory.forecast_reorder_qty(r.product_id, r.warehouse_id);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "143",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "144",
+    "TEXT": "                INSERT INTO low_stock_alerts\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "145",
+    "TEXT": "                    (product_id, warehouse_id, qty_on_hand, suggested_qty)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "146",
+    "TEXT": "                VALUES\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "147",
+    "TEXT": "                    (r.product_id, r.warehouse_id, r.qty_on_hand, GREATEST(v_suggested, r.reorder_min));\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "148",
+    "TEXT": "            END IF;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "149",
+    "TEXT": "        END LOOP;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "150",
+    "TEXT": "        COMMIT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "151",
+    "TEXT": "    END run_reorder_scan;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "152",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "PKG_INVENTORY",
+    "TYPE": "PACKAGE BODY",
+    "LINE": "153",
+    "TEXT": "END pkg_inventory;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "1",
+    "TEXT": "TRIGGER trg_order_cancel_restock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "2",
+    "TEXT": "AFTER UPDATE OF status ON orders\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "3",
+    "TEXT": "FOR EACH ROW\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "4",
+    "TEXT": "WHEN (NEW.status = 'CANCELLED' AND OLD.status = 'FULFILLED')\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "5",
+    "TEXT": "DECLARE\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "6",
+    "TEXT": "    PRAGMA AUTONOMOUS_TRANSACTION;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "7",
+    "TEXT": "BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "8",
+    "TEXT": "    FOR item IN (SELECT product_id, qty_ordered FROM order_items WHERE order_id = :NEW.order_id) LOOP\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "9",
+    "TEXT": "        UPDATE product_stock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "10",
+    "TEXT": "        SET qty_on_hand = qty_on_hand + item.qty_ordered, last_updated = SYSDATE\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "11",
+    "TEXT": "        WHERE product_id = item.product_id AND warehouse_id = :NEW.warehouse_id;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "12",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "13",
+    "TEXT": "        INSERT INTO stock_txn_log (product_id, warehouse_id, txn_type, qty_change)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "14",
+    "TEXT": "        VALUES (item.product_id, :NEW.warehouse_id, 'ADJUSTMENT', item.qty_ordered);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "15",
+    "TEXT": "    END LOOP;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "16",
+    "TEXT": "    COMMIT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TYPE": "TRIGGER",
+    "LINE": "17",
+    "TEXT": "END trg_order_cancel_restock;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "1",
+    "TEXT": "TRIGGER trg_resolve_alert_on_receipt\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "2",
+    "TEXT": "AFTER UPDATE OF qty_on_hand ON product_stock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "3",
+    "TEXT": "FOR EACH ROW\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "4",
+    "TEXT": "WHEN (NEW.qty_on_hand > OLD.qty_on_hand)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "5",
+    "TEXT": "DECLARE\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "6",
+    "TEXT": "    PRAGMA AUTONOMOUS_TRANSACTION;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "7",
+    "TEXT": "    v_reorder_min NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "8",
+    "TEXT": "BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "9",
+    "TEXT": "    SELECT reorder_min INTO v_reorder_min FROM products WHERE product_id = :NEW.product_id;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "10",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "11",
+    "TEXT": "    IF :NEW.qty_on_hand > v_reorder_min THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "12",
+    "TEXT": "        UPDATE low_stock_alerts\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "13",
+    "TEXT": "        SET resolved_flag = 'Y'\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "14",
+    "TEXT": "        WHERE product_id = :NEW.product_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "15",
+    "TEXT": "          AND warehouse_id = :NEW.warehouse_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "16",
+    "TEXT": "          AND resolved_flag = 'N';\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "17",
+    "TEXT": "    END IF;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "18",
+    "TEXT": "    COMMIT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TYPE": "TRIGGER",
+    "LINE": "19",
+    "TEXT": "END trg_resolve_alert_on_receipt;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "1",
+    "TEXT": "TRIGGER trg_stock_alert_check\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "2",
+    "TEXT": "FOR UPDATE OF qty_on_hand ON product_stock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "3",
+    "TEXT": "COMPOUND TRIGGER\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "4",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "5",
+    "TEXT": "    TYPE t_rowid_tab IS TABLE OF ROWID INDEX BY PLS_INTEGER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "6",
+    "TEXT": "    v_rows t_rowid_tab;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "7",
+    "TEXT": "    v_cnt  PLS_INTEGER := 0;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "8",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "9",
+    "TEXT": "    AFTER EACH ROW IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "10",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "11",
+    "TEXT": "        IF :NEW.qty_on_hand <= (SELECT reorder_min FROM products WHERE product_id = :NEW.product_id) THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "12",
+    "TEXT": "            v_cnt := v_cnt + 1;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "13",
+    "TEXT": "            v_rows(v_cnt) := :NEW.ROWID;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "14",
+    "TEXT": "        END IF;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "15",
+    "TEXT": "    END AFTER EACH ROW;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "16",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "17",
+    "TEXT": "    AFTER STATEMENT IS\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "18",
+    "TEXT": "        v_product_id   NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "19",
+    "TEXT": "        v_warehouse_id NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "20",
+    "TEXT": "        v_qty          NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "21",
+    "TEXT": "        v_suggested    NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "22",
+    "TEXT": "        v_already      NUMBER;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "23",
+    "TEXT": "    BEGIN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "24",
+    "TEXT": "        FOR i IN 1 .. v_cnt LOOP\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "25",
+    "TEXT": "            SELECT product_id, warehouse_id, qty_on_hand\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "26",
+    "TEXT": "            INTO v_product_id, v_warehouse_id, v_qty\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "27",
+    "TEXT": "            FROM product_stock\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "28",
+    "TEXT": "            WHERE ROWID = v_rows(i);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "29",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "30",
+    "TEXT": "            -- avoid duplicate unresolved alerts for the same product/warehouse\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "31",
+    "TEXT": "            SELECT COUNT(*) INTO v_already\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "32",
+    "TEXT": "            FROM low_stock_alerts\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "33",
+    "TEXT": "            WHERE product_id = v_product_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "34",
+    "TEXT": "              AND warehouse_id = v_warehouse_id\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "35",
+    "TEXT": "              AND resolved_flag = 'N';\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "36",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "37",
+    "TEXT": "            IF v_already = 0 THEN\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "38",
+    "TEXT": "                v_suggested := pkg_inventory.forecast_reorder_qty(v_product_id, v_warehouse_id);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "39",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "40",
+    "TEXT": "                INSERT INTO low_stock_alerts\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "41",
+    "TEXT": "                    (product_id, warehouse_id, qty_on_hand, suggested_qty)\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "42",
+    "TEXT": "                VALUES\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "43",
+    "TEXT": "                    (v_product_id, v_warehouse_id, v_qty, v_suggested);\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "44",
+    "TEXT": "            END IF;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "45",
+    "TEXT": "        END LOOP;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "46",
+    "TEXT": "    END AFTER STATEMENT;\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "47",
+    "TEXT": "\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "LINE": "48",
+    "TEXT": "END trg_stock_alert_check;\n"
+  }
+]

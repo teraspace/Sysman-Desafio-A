@@ -1,0 +1,74 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "PKG_INVENTORY",
+    "PROCEDURE_NAME": "",
+    "OBJECT_TYPE": "PACKAGE",
+    "SUBPROGRAM_ID": "0",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "PKG_INVENTORY",
+    "PROCEDURE_NAME": "PLACE_ORDER",
+    "OBJECT_TYPE": "PACKAGE",
+    "SUBPROGRAM_ID": "1",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "PKG_INVENTORY",
+    "PROCEDURE_NAME": "RECEIVE_STOCK",
+    "OBJECT_TYPE": "PACKAGE",
+    "SUBPROGRAM_ID": "2",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "PKG_INVENTORY",
+    "PROCEDURE_NAME": "FORECAST_REORDER_QTY",
+    "OBJECT_TYPE": "PACKAGE",
+    "SUBPROGRAM_ID": "3",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "PKG_INVENTORY",
+    "PROCEDURE_NAME": "RUN_REORDER_SCAN",
+    "OBJECT_TYPE": "PACKAGE",
+    "SUBPROGRAM_ID": "4",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "PROCEDURE_NAME": "",
+    "OBJECT_TYPE": "TRIGGER",
+    "SUBPROGRAM_ID": "1",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "PROCEDURE_NAME": "",
+    "OBJECT_TYPE": "TRIGGER",
+    "SUBPROGRAM_ID": "1",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "OBJECT_NAME": "TRG_STOCK_ALERT_CHECK",
+    "PROCEDURE_NAME": "",
+    "OBJECT_TYPE": "TRIGGER",
+    "SUBPROGRAM_ID": "1",
+    "OVERLOAD": "",
+    "AUTHID": "DEFINER"
+  }
+]

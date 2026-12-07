@@ -1,0 +1,74 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "LOW_STOCK_ALERTS",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDER_ITEMS",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCTS",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "STOCK_TXN_LOG",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "SUPPLIERS",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_MONTHLY_CONSUMPTION",
+    "TABLE_TYPE": "VIEW",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_OPEN_REORDER_ALERTS",
+    "TABLE_TYPE": "VIEW",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_STOCK_HEALTH",
+    "TABLE_TYPE": "VIEW",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "VW_TOP_MOVING_PRODUCTS",
+    "TABLE_TYPE": "VIEW",
+    "COMMENTS": ""
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TABLE_NAME": "WAREHOUSES",
+    "TABLE_TYPE": "TABLE",
+    "COMMENTS": ""
+  }
+]

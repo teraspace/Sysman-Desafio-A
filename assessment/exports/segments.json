@@ -1,0 +1,132 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "PK_PRODUCT_STOCK",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SYS_C008655",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SYS_C008658",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SYS_C008665",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SYS_C008666",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SYS_C008679",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SYS_C008686",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "INDEX",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "ORDERS",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "TABLE",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "ORDER_ITEMS",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "TABLE",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "PRODUCTS",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "TABLE",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "PRODUCT_STOCK",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "TABLE",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "SUPPLIERS",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "TABLE",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "SEGMENT_NAME": "WAREHOUSES",
+    "PARTITION_NAME": "",
+    "SEGMENT_TYPE": "TABLE",
+    "TABLESPACE_NAME": "USERS",
+    "BYTES": "65536",
+    "BLOCKS": "8",
+    "EXTENTS": "1"
+  }
+]

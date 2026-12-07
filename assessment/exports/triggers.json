@@ -1,0 +1,41 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "TRIGGER_NAME": "TRG_ORDER_CANCEL_RESTOCK",
+    "TRIGGER_TYPE": "AFTER EACH ROW",
+    "TRIGGERING_EVENT": "UPDATE",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "ORDERS",
+    "STATUS": "ENABLED",
+    "BASE_OBJECT_TYPE": "TABLE",
+    "ACTION_TYPE": "PL/SQL     ",
+    "WHEN_CLAUSE": "NEW.status = 'CANCELLED' AND OLD.status = 'FULFILLED'",
+    "DESCRIPTION": "trg_order_cancel_restock\nAFTER UPDATE OF status ON orders\nFOR EACH ROW\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TRIGGER_NAME": "TRG_RESOLVE_ALERT_ON_RECEIPT",
+    "TRIGGER_TYPE": "AFTER EACH ROW",
+    "TRIGGERING_EVENT": "UPDATE",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "STATUS": "ENABLED",
+    "BASE_OBJECT_TYPE": "TABLE",
+    "ACTION_TYPE": "PL/SQL     ",
+    "WHEN_CLAUSE": "NEW.qty_on_hand > OLD.qty_on_hand",
+    "DESCRIPTION": "trg_resolve_alert_on_receipt\nAFTER UPDATE OF qty_on_hand ON product_stock\nFOR EACH ROW\n"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "TRIGGER_NAME": "TRG_STOCK_ALERT_CHECK",
+    "TRIGGER_TYPE": "COMPOUND",
+    "TRIGGERING_EVENT": "UPDATE",
+    "TABLE_OWNER": "SRC_OWNER",
+    "TABLE_NAME": "PRODUCT_STOCK",
+    "STATUS": "ENABLED",
+    "BASE_OBJECT_TYPE": "TABLE",
+    "ACTION_TYPE": "PL/SQL     ",
+    "WHEN_CLAUSE": "",
+    "DESCRIPTION": "trg_stock_alert_check\nFOR UPDATE OF qty_on_hand ON product_stock\n"
+  }
+]

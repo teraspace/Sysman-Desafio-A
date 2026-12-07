@@ -1,0 +1,42 @@
+[
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE PROCEDURE",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE SEQUENCE",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE SESSION",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE SYNONYM",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE TABLE",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE TRIGGER",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE TYPE",
+    "ADMIN_OPTION": "NO"
+  },
+  {
+    "GRANTEE": "SRC_OWNER",
+    "PRIVILEGE": "CREATE VIEW",
+    "ADMIN_OPTION": "NO"
+  }
+]

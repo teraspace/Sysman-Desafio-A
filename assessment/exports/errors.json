@@ -1,0 +1,20 @@
+[
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "SEQUENCE": "1",
+    "LINE": "9",
+    "POSITION": "32",
+    "TEXT": "PLS-00405: subquery not allowed in this context"
+  },
+  {
+    "OWNER": "SRC_OWNER",
+    "NAME": "TRG_STOCK_ALERT_CHECK",
+    "TYPE": "TRIGGER",
+    "SEQUENCE": "2",
+    "LINE": "9",
+    "POSITION": "9",
+    "TEXT": "PL/SQL: Statement ignored"
+  }
+]
