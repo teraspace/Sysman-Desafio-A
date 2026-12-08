@@ -28,3 +28,13 @@ Ver los resultados fila por fila en [`evidence/assertion_matrix.csv`](evidence/a
 - PostgreSQL: no iniciado ni usado.
 
 No se presenta la salida del modelo como hecho o aprobación; las aserciones solo muestran el comportamiento de este código con datos sintéticos.
+
+## Límites y pendientes al cierre del Desafío A
+
+- **OBSERVADO:** se caracterizó un fixture público MIT, no un ERP Sysman. La seed v2 es ficticia; el inventario estadístico original fue un corte posterior a una seed parcial.
+- **NO MEDIDO:** latencia, throughput, carga máxima, concurrencia, cobertura de ramas/condiciones y telemetría histórica de usuarios. DBMS_PROFILER aporta líneas ejecutadas en las suites sintéticas.
+- **PENDIENTE DE VALIDAR por BA:** alerta ante cualquier update bajo o solo cruce del umbral; tratamiento de alertas resueltas; clave e idempotencia concurrente; diferencia trigger/scan; pesos, ventana y lead time del forecast; límites de commit, rollback y auditoría autónoma.
+- **NO EJECUTADO:** conversión/equivalencia Java, despliegue, pruebas de cutover, rollback de producción, certificación PostgreSQL o carga con datos empresariales.
+- **NO VERIFICADO:** tokens y costo facturable de la asistencia de IA de esta sesión. El escenario API en COST_ESTIMATION.md es una proyección, no una factura ni autorización de gasto.
+
+La síntesis y el índice de evidencias están en FINAL_HANDOFF.md.

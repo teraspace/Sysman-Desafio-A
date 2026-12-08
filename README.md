@@ -12,6 +12,12 @@ Laboratorio aislado para evaluar, con un fixture público y datos sintéticos, l
 - Baseline reprodujo `PLS-00405`/`ORA-04098`; candidate compiló y pasó las aserciones sintéticas. La cobertura PL/SQL y las discrepancias están en [`assessment/COVERAGE_REPORT.md`](assessment/COVERAGE_REPORT.md). No hay aprobación funcional del BA.
 - No se creó la aplicación Java ni se inició/consultó una base PostgreSQL para el laboratorio. `missions/PILOT.md` requiere aprobación específica.
 
+## Cierre del Desafío A
+
+La implementación experimental de caracterización quedó cerrada. El resultado medido y el índice de sustentación están en [assessment/FINAL_HANDOFF.md](assessment/FINAL_HANDOFF.md). La selección y evaluación del piloto está en [assessment/PILOT_PROPOSAL.md](assessment/PILOT_PROPOSAL.md); el presupuesto estratégico de IA en [assessment/COST_ESTIMATION.md](assessment/COST_ESTIMATION.md); y la reversión/compuerta de producción en [assessment/TRANSITION_STRATEGY.md](assessment/TRANSITION_STRATEGY.md).
+
+Los resultados del laboratorio están marcados como observados; las extrapolaciones y acciones futuras como propuestas o pendientes. No se implementó Java, no se inició ni consultó PostgreSQL de laboratorio y no se autorizó producción.
+
 ## Entregables
 
 - [Alineación con la prueba adjunta](assessment/BRIEF_ALIGNMENT.md)

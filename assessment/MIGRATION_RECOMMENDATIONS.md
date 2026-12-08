@@ -30,3 +30,7 @@ El candidato de proceso para piloto seleccionado es **evaluar stock bajo y gener
 5. Abrir una etapa posterior de adaptador PostgreSQL y comparar los mismos fixtures/contratos sin cambiar el dominio.
 
 No existe contrato REST recuperado del ERP ni frontend/backend Java en el fixture. Cualquier OpenAPI para una demo debe etiquetarse **ficticio**.
+
+\n## Enlace a la estrategia de transición
+
+La secuencia reversible, los límites del rollback y las compuertas de autorización productiva están en [TRANSITION_STRATEGY.md](TRANSITION_STRATEGY.md). El índice de evidencia y la separación entre resultados experimentales y propuestas está en [FINAL_HANDOFF.md](FINAL_HANDOFF.md). Ninguna etapa de Java, PostgreSQL o producción se ejecutó.

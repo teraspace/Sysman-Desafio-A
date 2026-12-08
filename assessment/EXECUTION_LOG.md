@@ -62,3 +62,10 @@
 - Se preservó [`evidence/char_baseline_restore_seed_parser_failure.log`](evidence/char_baseline_restore_seed_parser_failure.log), un fallo de sintaxis del harness durante el primer ensayo de restore (`PLS-00103` en la declaración del contador de seed). Se corrigió el orden de declaración; los restores finales pasaron y no afectó `SRC_OWNER`, Discovery ni la evidencia runtime del defecto.
 - Preflight de recursos: contenedor Oracle 2.324/2.5 GiB antes y 2.435/2.5 GiB después; sin OOM ni instancia adicional. En el host ya estaba activo `postgresql@17` como servicio Homebrew ajeno al laboratorio; este trabajo no lo inició, detuvo ni consultó. No se inició una base PostgreSQL de laboratorio ni se ejecutó trabajo contra ella.
 - Se actualizan los informes y se preservan salidas SQL en `assessment/evidence/`. No se simuló aprobación BA; las decisiones funcionales pendientes están listadas en `CHARACTERIZATION_PLAN.md` y `COVERAGE_REPORT.md`.
+
+## 2026-12-07 — Cierre documental del Desafío A
+
+- Se consolidaron resultados experimentales y propuestas estratégicas en FINAL_HANDOFF.md y README.md.
+- Se documentaron la representatividad y límites de métricas del piloto; no hay benchmark de latencia, throughput ni concurrencia.
+- Se amplió el presupuesto de IA con sensibilidades de inventario y tarifas API Standard verificadas el 2026-12-07 en la documentación oficial de GPT-6.2 Sol/Astra. No se dispone del costo/token API real facturable de esta asistencia.
+- Se documentó transición reversible y compuertas de autorización productiva. No se inició Java, PostgreSQL, shadow, canary ni producción; no hubo cambios de base de datos en este cierre.

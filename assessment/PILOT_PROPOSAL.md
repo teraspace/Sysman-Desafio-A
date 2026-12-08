@@ -39,3 +39,41 @@ La caracterización se ejecutó en `sysman-oracle-discovery`, cuyo límite es 2.
 ## Reversión
 
 Los esquemas Oracle pueden reconstruirse sin tocar el usuario ni el volumen mediante los scripts descritos en [`CHARACTERIZATION_PLAN.md`](CHARACTERIZATION_PLAN.md). El candidate y los logs del profiler quedan guardados como evidencia; no borrar volúmenes, snapshots ni datos sin autorización.
+
+## Evaluación final de selección
+
+### Representatividad del proceso
+
+- **OBSERVADO:** el fixture tiene 33 objetos Oracle, 265 líneas PL/SQL, 8 tablas, 4 vistas, un paquete con cuatro operaciones públicas y tres triggers. La ruta elegida atraviesa PRODUCT_STOCK, PRODUCTS.REORDER_MIN, PKG_INVENTORY.FORECAST_REORDER_QTY y LOW_STOCK_ALERTS; las rutas vecinas incluyen pedido, recepción, cancelación y scan.
+- **INFERIDO:** la ruta representa una clase arquitectónica útil para un piloto: regla activada por DML, cálculo en PL/SQL, efecto lateral, deduplicación y límite transaccional. Hace visible el desacoplamiento de una regla y sus efectos.
+- **NO DEMOSTRADO:** frecuencia, criticidad, cardinalidad, concurrencia y proporción de procesos equivalentes en Sysman. La selección es adecuada para demostrar un método sobre una muestra pequeña; no permite una extrapolación estadística al ERP.
+
+### Métricas experimentales y ausentes
+
+| Indicador | Resultado observado | Interpretación |
+|---|---:|---|
+| Candidate, aserciones de suite | 19/19 PASS | Solo código y datos sintéticos; no aprueba reglas |
+| Candidate, líneas instrumentadas/ejecutadas | 84/87 (96,55%) | DBMS_PROFILER; tres líneas WHEN OTHERS no ejecutadas |
+| Baseline, unidades válidas | 11/69 (15,94%) | El trigger inválido no tiene denominador de línea |
+| Memoria Oracle | 2,324 GiB antes y 2,435 GiB durante la prueba, de 2,5 GiB | Máximo muestreado 97,4% del límite |
+| Latencia p50/p95/p99, throughput, CPU por rutina, espera SQL y tiempo por DML | No medidos | No hay baseline de rendimiento o SLO empresarial |
+| Concurrencia, colisiones y contención | No medidas | Deben caracterizarse antes del piloto |
+
+La cobertura de líneas no es una métrica de rendimiento. Los contadores de DBMS_PROFILER no se presentan como benchmark. El pico de memoria hace alto el riesgo de ejecutar otra base pesada en el host actual. No se levantó otra instancia Oracle ni se inició una base PostgreSQL de laboratorio.
+
+### Riesgos de selección
+
+| Riesgo | Prioridad de planificación | Base de la valoración |
+|---|---|---|
+| Semántica de alerta, historial, forecast | Alta | Decisiones funcionales pendientes del BA |
+| Side effects y transacciones autónomas | Alta | Commits, rollbacks y autonomía observados |
+| Concurrencia e idempotencia | Alta | No se ejecutaron carreras de sesiones ni se probó unicidad |
+| Rendimiento desconocido | Alta | Sin carga representativa, latencias o telemetría |
+| Capacidad local | Alta | Oracle alcanzó 2,435/2,5 GiB |
+| Validez externa | Alta | Fixture pequeño y público, separado del ERP real |
+
+Estos niveles son juicio de planificación del laboratorio, no probabilidad de fallo ni análisis cuantitativo de producción.
+
+### Medición propuesta para una fase futura
+
+Antes de ejecutarla, el BA y plataforma deben aprobar el conjunto de carga, concurrencia y SLO. Medir comparablemente en Oracle y candidato: p50/p95/p99, throughput, errores, CPU/RAM, esperas/locks, filas leídas y escritas, rollback, duplicados y reconciliación de salidas. Incluir carga fría/caliente y varios niveles de concurrencia sobre datos autorizados. No se fijan umbrales numéricos sin un SLO confirmado. Esta propuesta no inicia Java.
